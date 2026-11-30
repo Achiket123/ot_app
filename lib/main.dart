@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/quill_delta.dart';
+import 'package:ot_app/auth/auth_page.dart';
 import 'package:web_socket_client/web_socket_client.dart';
 import 'package:http/http.dart' as http;
 
@@ -28,7 +29,7 @@ class MyApp extends StatelessWidget {
       ],
       title: 'OT Docs',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const HomePage(),
+      home: const AuthPage(),
     );
   }
 }
