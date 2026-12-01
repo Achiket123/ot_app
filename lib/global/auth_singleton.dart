@@ -4,13 +4,20 @@ typedef AuthListener = void Function(AuthStatus status);
 
 class AuthSingleton {
   AuthStatus _authStatus;
-
+  final String authToken;
+  final String refreshToken;
   final Set<AuthListener> _listeners = {};
 
-  AuthSingleton._({required AuthStatus status}) : _authStatus = status;
+  AuthSingleton._({
+    required AuthStatus status,
+    required this.authToken,
+    required this.refreshToken,
+  }) : _authStatus = status;
 
   static final AuthSingleton _instance = AuthSingleton._(
     status: AuthStatus.loggedOut,
+    authToken: "",
+    refreshToken: "",
   );
 
   factory AuthSingleton() => _instance;

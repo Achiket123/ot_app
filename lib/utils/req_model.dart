@@ -18,6 +18,11 @@ class RequestModel {
     required this.body,
     this.headers,
   });
+
+  Future<(Exception?, ResponseModel?)> _sendRefreshRequest() async {
+    return (null, null);
+  }
+
   Future<(Exception?, ResponseModel<T>?)> sendRequest<T>({
     required String url,
     required String method,
