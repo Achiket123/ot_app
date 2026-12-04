@@ -14,10 +14,16 @@ import 'package:ot_app/global/auth_singleton.dart';
 import 'package:ot_app/utils/req_model.dart';
 
 class EditorPage extends StatefulWidget {
-  const EditorPage({super.key, required this.documentId, required this.userId});
+  const EditorPage({
+    super.key,
+    required this.documentId,
+    required this.userId,
+    this.title,
+  });
 
   final int documentId;
   final int userId;
+  final String? title;
 
   @override
   State<EditorPage> createState() => _EditorPageState();
@@ -322,7 +328,14 @@ class _EditorPageState extends State<EditorPage> {
           children: [
             const Icon(Icons.description_outlined),
             const SizedBox(width: 8),
-            Text("Document ${widget.documentId}"),
+            Flexible(
+              child: Text(
+                (widget.title != null && widget.title!.trim().isNotEmpty)
+                    ? widget.title!.trim()
+                    : "Document ${widget.documentId}",
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             IconButton(
               icon: const Icon(Icons.copy),
               tooltip: "Copy document ID",
