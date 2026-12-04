@@ -26,7 +26,6 @@ class AuthSingleton {
     required AuthStatus status,
     required this.authToken,
     required this.refreshToken,
-    this.currentUser,
   }) : _authStatus = status;
 
   static final AuthSingleton _instance = AuthSingleton._(
